@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "containergym"
+version = "0.1.0"
+description = "Custom Gymnasium environment inspired from real-world waste management task and PPO training utilities"
+requires-python = ">=3.9"
+authors = [{ name = "Asma Atamna, Justin Dettmer" }]
+# Tip: install PyTorch separately (CPU/GPU choice), so it's not listed here.
+dependencies = [
+  "gymnasium>=0.29",
+  "stable-baselines3>=2.0.0",
+  "numpy",
+  "pandas",
+  "matplotlib",
+]
+
+# Create a CLI command `containergym-train`
+[project.scripts]
+containergym-train = "containergym.main:main"
+
+# Tell setuptools to find packages in the repo root and include `containergym/*`
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["containergym*"]
